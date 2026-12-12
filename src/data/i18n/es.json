@@ -616,7 +616,7 @@
   },
   "contact": {
     "title": "Conversemos",
-    "description": "Elige tu programa para consultar tarifas y disponibilidad. Si representas a un clúster, cuéntanos el sector, el tamaño de la delegación y las fechas que prefieren.",
+    "description": "Consulta la disponibilidad de marzo o solicita una propuesta para tu delegación. Para el programa industrial, indica el sector, el tamaño del grupo y las fechas que prefieren.",
     "buttons": {
       "whatsapp": "WhatsApp",
       "calendly": "Agendar conversación",
@@ -655,7 +655,7 @@
   },
   "footer": {
     "meta": [
-      "ANNiA + Vida al Centro · System Thinking",
+      "ANNiA + Vida al Centro · Systems Leadership",
       "Programas de inmersión en Bergen, Noruega · 2027"
     ],
     "copyright": "© 2026 MAIGOM AS. Contenido protegido por derechos de autor.",
@@ -841,9 +841,9 @@
   },
   "season": {
     "details": "Sector, personas y fechas (opcional)",
-    "title": "System Thinking | Inmersiones en Bergen 2027 · ANNiA",
+    "title": "Systems Leadership | Inmersiones en Bergen 2027 · ANNiA",
     "place": "Bergen, Noruega",
-    "intro": "Cinco días de pensamiento sistémico en Noruega. Trabaja una decisión con líderes de otros sectores o reúne a tu clúster para explorar un reto común con contrapartes noruegas.",
+    "intro": "Cinco días de liderazgo sistémico en Noruega. Aprende a tomar decisiones con líderes de otros sectores o reúne a tu clúster para abordar un reto común con contrapartes noruegas.",
     "explore": "Comparar programas",
     "history": "Nuestra primera edición",
     "month": "Noviembre de 2026",
@@ -876,7 +876,7 @@
           "Comparen prácticas con empresas del sector durante las visitas.",
           "Prioricen oportunidades de colaboración y próximos pasos."
         ],
-        "action": "Consultar la agenda de abril"
+        "action": "Solicitar una propuesta"
       }
     ],
     "faq": [
@@ -897,9 +897,15 @@
         "Sí. Además del 5 al 9 de abril, puedes solicitar otras fechas para tu delegación. Indica el periodo que prefieren y el tamaño del grupo."
       ],
       [
-        "¿Cuánto cuesta participar?",
-        "Solicita la tarifa individual de marzo o una propuesta para tu delegación. Confirma con el equipo qué incluye la oferta antes de reservar el viaje."
+        "¿Cómo solicito una propuesta para mi clúster?",
+        "Elige Industry Cohort en el formulario. Indica tu sector, el tamaño del grupo y las fechas que prefieren. Prepararemos una propuesta en función de las visitas y reuniones que les interesen."
       ]
-    ]
+    ],
+    "fee": {
+      "label": "Inversión individual",
+      "unit": "por participante",
+      "link": "Ver inversión individual",
+      "amount": "USD 3.500"
+    }
   }
 }

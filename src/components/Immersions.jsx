@@ -4,12 +4,13 @@ import { useLanguage } from '../i18n/LanguageContext.jsx';
 
 export default function Immersions({ onChoose }) {
   const { t: { season: s } } = useLanguage();
+  const executive = s.programs[0];
   return (
     <>
       <section className="fjord">
         <Container>
           <p className="edition">{s.place} · 2027</p>
-          <h1>System Thinking</h1>
+          <h1>Systems Leadership</h1>
           <p className="fjord-copy">{s.intro}</p>
           <Button as="a" href="#programa">{s.explore} ↓</Button>
         </Container>
@@ -26,7 +27,11 @@ export default function Immersions({ onChoose }) {
                 <p className="immersion-date">{program.date} 2027</p>
                 <p>{program.copy}</p>
                 <ul>{program.points.map(point => <li key={point}>{point}</li>)}</ul>
-                <Button as="a" href="#contacto" onClick={() => onChoose(i)}>{program.action} →</Button>
+                {i === 0 ? (
+                  <Button as="a" href="#executive-fee">{s.fee.link} ↓</Button>
+                ) : (
+                  <Button as="a" href="#contacto" onClick={() => onChoose(i)}>{program.action} →</Button>
+                )}
               </article>
             ))}
           </div>
@@ -38,6 +43,18 @@ export default function Immersions({ onChoose }) {
             <div><p className="edition">{s.month}</p><h2>{s.history}</h2></div>
             <p>{s.story}</p>
           </div>
+          <section className="executive-fee" id="executive-fee" aria-labelledby="fee-title">
+            <div>
+              <p className="edition">{s.fee.label}</p>
+              <h3 id="fee-title">{executive.name}</h3>
+              <p>{executive.date} 2027 · {s.place}</p>
+            </div>
+            <div>
+              <strong>{s.fee.amount}</strong>
+              <p>{s.fee.unit}</p>
+            </div>
+            <Button as="a" href="#contacto" onClick={() => onChoose(0)}>{executive.action} →</Button>
+          </section>
         </Container>
       </section>
     </>

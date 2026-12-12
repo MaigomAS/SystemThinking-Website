@@ -4817,3 +4817,20 @@ img {
   .page:has(.fjord) .nav-links { justify-content: space-between; font-size: clamp(10px, 3.3vw, 13px); gap: 4px; }
   .immersion { scroll-margin-top: 110px; }
 }
+
+.executive-fee {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 64px;
+  scroll-margin-top: 125px;
+  padding: clamp(20px, 3vw, 40px);
+  border: 1px solid #7ae7ff44;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(115deg, #7ae7ff12, #7c6aff14);
+}
+.executive-fee h3 { font-size: 1.65rem; margin-top: 6px; }
+.executive-fee strong { font-size: 2rem; color: var(--color-brand-1); }
+.executive-fee .ui-button { white-space: normal; }

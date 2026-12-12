@@ -616,7 +616,7 @@
   },
   "contact": {
     "title": "Let's Connect",
-    "description": "Choose a program to ask about fees and availability. For a cluster, tell us your sector, group size and preferred dates.",
+    "description": "Ask about March availability or request a proposal for your delegation. For the industry program, share your sector, group size and preferred dates.",
     "buttons": {
       "whatsapp": "WhatsApp",
       "calendly": "Schedule a conversation",
@@ -655,7 +655,7 @@
   },
   "footer": {
     "meta": [
-      "ANNiA + Vida al Centro · System Thinking",
+      "ANNiA + Vida al Centro · Systems Leadership",
       "Immersion programs in Bergen, Norway · 2027"
     ],
     "copyright": "© 2026 MAIGOM AS. Copyright-protected content.",
@@ -841,9 +841,9 @@
   },
   "season": {
     "details": "Sector, group size and dates (optional)",
-    "title": "System Thinking | Bergen Immersions 2027 · ANNiA",
+    "title": "Systems Leadership | Bergen Immersions 2027 · ANNiA",
     "place": "Bergen, Norway",
-    "intro": "Five days of systems thinking in Norway. Work through a decision with leaders from other sectors, or bring your cluster to explore a shared challenge with Norwegian peers.",
+    "intro": "Five days of systems leadership in Norway. Explore a decision with leaders from other sectors or bring your cluster to tackle a shared challenge with Norwegian peers.",
     "explore": "Compare programs",
     "history": "Our first cohort",
     "month": "November 2026",
@@ -876,7 +876,7 @@
           "Compare practices with industry peers during site visits.",
           "Prioritize opportunities for collaboration and agree on next steps."
         ],
-        "action": "Ask about the April program"
+        "action": "Request a proposal"
       }
     ],
     "faq": [
@@ -897,9 +897,15 @@
         "Yes. In addition to 5–9 April, we can explore other dates for your delegation. Share your preferred dates and group size."
       ],
       [
-        "How much does it cost?",
-        "Request the individual fee for March or a tailored quote for your delegation. Check what your offer covers with the team before booking travel."
+        "How do I request a proposal for my cluster?",
+        "Select Industry Cohort in the form. Tell us your sector, group size and preferred dates. We’ll tailor the proposal to the visits and meetings you have in mind."
       ]
-    ]
+    ],
+    "fee": {
+      "label": "Individual program fee",
+      "unit": "per participant",
+      "link": "View individual fee",
+      "amount": "USD 3,500"
+    }
   }
 }
