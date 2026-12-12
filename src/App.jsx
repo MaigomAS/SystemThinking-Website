@@ -1,13 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Button from './components/ui/Button.jsx';
 import Card from './components/ui/Card.jsx';
-import Chip from './components/ui/Chip.jsx';
 import Container from './components/ui/Container.jsx';
 import Section from './components/ui/Section.jsx';
 import DesignPlayground from './components/DesignPlayground.jsx';
 import ECallPage from './ecall/ECallPage.jsx';
-import HeroRotator from './components/HeroRotator.jsx';
+import Immersions from './components/Immersions.jsx';
 import LeadershipVoicesCircles from './components/LeadershipVoicesCircles.jsx';
 import OrganizationModal from './components/OrganizationModal.jsx';
 import sectionOrder from './data/sections.json';
@@ -102,10 +101,12 @@ const PARTNER_LOGOS = Object.entries(PARTNER_LOGO_MODULES)
 function App() {
   const { t, language, setLanguage } = useLanguage();
   const navLinks = t.nav.links;
-  const outcomes = t.outcomes.items;
-  const formatCards = t.format.cards;
-  const highlightCards = t.program.cards;
-  const faqs = t.faq.items;
+  const [choice, setChoice] = useState('');
+  const endpoint = import.meta.env.BASE_URL === '/' ? '/api/quick-request' : 'api/quick-request.php';
+  useEffect(() => {
+    document.title = t.season.title;
+    document.querySelector('meta[name="description"]').content = t.season.intro;
+  }, [t]);
   const interactiveTabs = t.interactive.tabs;
   const systemBlocks = t.interactive.systemBlocks;
   const leverItems = t.interactive.levers;
@@ -153,12 +154,10 @@ function App() {
   const partnerInviteHref = partnerInvite.ctaHref ?? partnerInvite.ctaUrl;
 
   const [activeTab, setActiveTab] = useState('entender');
-  const [activeFaqId, setActiveFaqId] = useState(faqs[0]?.id ?? '');
   const [activeLeverIndex, setActiveLeverIndex] = useState(null);
   const [activeIntersection, setActiveIntersection] = useState('map');
   const [isTransformationActive, setIsTransformationActive] = useState(false);
   const [isBergenVideoOpen, setIsBergenVideoOpen] = useState(false);
-  const [isInvestmentFormOpen, setIsInvestmentFormOpen] = useState(false);
   const isLeverOpen = activeLeverIndex !== null;
   const tabKeys = useMemo(() => Object.keys(interactiveTabs), [interactiveTabs]);
   const intersectionKeys = useMemo(() => Object.keys(intersectionInsights ?? {}), [intersectionInsights]);
@@ -167,9 +166,6 @@ function App() {
   const returnFocusRef = useRef(null);
   const lastTriggerRef = useRef(null);
   const leverTitleRef = useRef(null);
-  const investmentModalTitleRef = useRef(null);
-  const investmentTriggerRef = useRef(null);
-  const activeFaq = useMemo(() => faqs.find((faq) => faq.id === activeFaqId) ?? faqs[0], [activeFaqId, faqs]);
   const experienceItems = useMemo(() => EXPERIENCES[language] ?? EXPERIENCES.es, [language]);
   const experienceTrackRef = useRef(null);
 
@@ -243,15 +239,6 @@ function App() {
     setIsBergenVideoOpen(false);
   };
 
-  const handleOpenInvestmentForm = (event) => {
-    setIsInvestmentFormOpen(true);
-    investmentTriggerRef.current = event.currentTarget;
-  };
-
-  const handleCloseInvestmentForm = () => {
-    setIsInvestmentFormOpen(false);
-  };
-
   const handleOpenOrg = (org, focusTarget) => {
     setActiveOrg(org);
     setIsOrgModalOpen(true);
@@ -271,8 +258,10 @@ function App() {
     const formData = new FormData(form);
     const payload = Object.fromEntries(formData.entries());
 
+    payload.interes = [t.contact.form.options[choice], payload.details?.trim()].filter(Boolean).join(' · ');
+    delete payload.details;
     try {
-      const response = await fetch('api/quick-request.php', {
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -286,9 +275,10 @@ function App() {
       setQuickRequestStatus('success');
       setQuickRequestMessage(t.contact.form.messages.success);
       form.reset();
-    } catch (error) {
+      setChoice('');
+    } catch {
       setQuickRequestStatus('error');
-      setQuickRequestMessage(error.message || t.contact.form.messages.error);
+      setQuickRequestMessage(t.contact.form.messages.error);
     }
   };
 
@@ -320,37 +310,6 @@ function App() {
     };
   }, [isBergenVideoOpen]);
 
-  useEffect(() => {
-    if (!isInvestmentFormOpen) return undefined;
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        handleCloseInvestmentForm();
-      }
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isInvestmentFormOpen]);
-
-  useEffect(() => {
-    if (typeof document === 'undefined') return undefined;
-    if (!isInvestmentFormOpen) return undefined;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [isInvestmentFormOpen]);
-
-  useEffect(() => {
-    if (isInvestmentFormOpen) return;
-    investmentTriggerRef.current?.focus?.();
-  }, [isInvestmentFormOpen]);
-
-  useEffect(() => {
-    if (!isInvestmentFormOpen) return;
-    investmentModalTitleRef.current?.focus?.();
-  }, [isInvestmentFormOpen]);
 
   useEffect(() => {
     const elements = document.querySelectorAll('.reveal');
@@ -371,20 +330,14 @@ function App() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (!faqs.length) return;
-    if (faqs.some((faq) => faq.id === activeFaqId)) return;
-    setActiveFaqId(faqs[0].id);
-  }, [activeFaqId, faqs]);
-
-  const QuickRequestForm = ({ className = '' }) => (
+  const quickRequestForm = (
     <Card
       variant="elevated"
       as="form"
-      className={`ui-form ${className}`.trim()}
+      className="ui-form"
       aria-label={t.contact.aria.form}
       method="POST"
-      action="api/quick-request.php"
+      action={endpoint}
       onSubmit={handleQuickRequestSubmit}
     >
       <h4>{t.contact.form.title}</h4>
@@ -406,16 +359,19 @@ function App() {
         required
       />
 
-      <select name="interes" aria-label={t.contact.form.fields.interest} required defaultValue="">
+      <select name="interes" aria-label={t.contact.form.fields.interest} required value={choice} onChange={event => setChoice(event.target.value)}>
         <option value="" disabled>
           {t.contact.form.fields.interest}
         </option>
-        {t.contact.form.options.map((option) => (
-          <option key={option} value={option}>
+        {t.contact.form.options.map((option, index) => (
+          <option key={option} value={index}>
             {option}
           </option>
         ))}
       </select>
+      {Number(choice) > 0 && Number(choice) < 3 && (
+        <input name="details" maxLength={180} placeholder={t.season.details} aria-label={t.season.details} />
+      )}
 
       <Button
         type="submit"
@@ -479,15 +435,6 @@ function App() {
   }
 
   const sectionRenderers = {
-    method: (section) => (
-      <Section
-        key={section.id}
-        id={section.id}
-        title={t.method.title}
-        description={t.method.description}
-        className="reveal"
-      />
-    ),
     interactive: (section) => (
       <Section
         key={section.id}
@@ -608,99 +555,6 @@ function App() {
         </div>
       </Section>
     ),
-    program: (section) => (
-      <Section key={section.id} id={section.id} title={t.program.title} tone="mid" className="reveal">
-        <div className="participant-profile" aria-label={t.leadership.audience.title}>
-          <p className="participant-profile__eyebrow">{t.leadership.audience.eyebrow}</p>
-          <h3>{t.leadership.audience.title}</h3>
-          <div className="participant-profile__content">
-            {t.leadership.audience.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-        </div>
-        <div className="card-grid">
-          {highlightCards.map((card) => (
-            <Card key={card.title} variant="glass" as="article">
-              <h4>{card.title}</h4>
-              <p>{card.copy}</p>
-            </Card>
-          ))}
-        </div>
-      </Section>
-    ),
-    outcomes: (section) => (
-      <Section key={section.id} id={section.id} title={t.outcomes.title} tone="light" className="reveal outcomes-section">
-        <div className="result-flow" role="list">
-          {outcomes.map((outcome, index) => (
-            <article key={outcome.title} className="result-step" role="listitem">
-              <div className="result-step__header">
-                <span className="result-step__index">{String(index + 1).padStart(2, '0')}</span>
-                <span className="result-step__tag">{outcome.tag}</span>
-              </div>
-              <h4>{outcome.title}</h4>
-              <p>{outcome.copy}</p>
-              <div className="result-step__meter">
-                <span style={{ '--result-progress': `${(index + 1) * 20}%` }} />
-              </div>
-            </article>
-          ))}
-        </div>
-      </Section>
-    ),
-    investment: (section) => (
-      <Section
-        key={section.id}
-        id={section.id}
-        eyebrow={t.investment.eyebrow}
-        title={t.investment.title}
-        description={t.investment.description}
-        tone="light"
-        className="reveal"
-      >
-        <div className="investment">
-          <div className="investment__grid">
-            {t.investment.tiers.map((tier) => (
-              <Card
-                key={tier.title}
-                variant="outline"
-                className={`investment-card ${tier.recommended ? 'investment-card--recommended' : ''}`}
-              >
-                <div className="investment-card__header">
-                  <h3>{tier.title}</h3>
-                  {tier.recommended ? <span className="investment-card__tag">{t.investment.recommendedLabel}</span> : null}
-                </div>
-                <p className="investment-card__price">{tier.price}</p>
-                <ul>
-                  {tier.details.map((detail) => (
-                    <li key={detail}>{detail}</li>
-                  ))}
-                </ul>
-              </Card>
-            ))}
-          </div>
-          <div className="investment__cta">
-            <Button type="button" variant="primary" onClick={handleOpenInvestmentForm}>
-              {t.investment.cta}
-            </Button>
-            <p className="investment__microcopy">{t.investment.microcopy}</p>
-          </div>
-        </div>
-      </Section>
-    ),
-    format: (section) => (
-      <Section key={section.id} id={section.id} title={t.format.title} tone="light" className="reveal">
-        <div className="format-strip">
-          {formatCards.map((card) => (
-            <div key={card.title} className="format-strip__row">
-              <span className="format-strip__label">{card.title}</span>
-              <span className="format-strip__value">{card.value}</span>
-            </div>
-          ))}
-        </div>
-        <p className="interactive__note">{t.format.note}</p>
-      </Section>
-    ),
     bergen: (section) => (
       <Section key={section.id} id={section.id} title={t.bergen.title} tone="light" className="reveal">
         <div className="bergen-statement">
@@ -720,7 +574,7 @@ function App() {
             </div>
           </div>
           <div className="bergen-statement__media">
-            <img src={bergenStatementImage} alt={t.bergen.imageAlt} className="bergen-statement__image" />
+            <img src={bergenStatementImage} alt={t.bergen.imageAlt} className="bergen-statement__image" loading="lazy" />
           </div>
         </div>
 
@@ -794,8 +648,8 @@ function App() {
       </Section>
     ),
     leadership: (section) => (
-      <>
-        <Section key={section.id} id={section.id} title={t.leadership.title} tone="light" className="reveal">
+      <Fragment key={section.id}>
+        <Section id={section.id} title={t.leadership.title} tone="light" className="reveal">
           <div className="leadership-layout">
             <div className="section-grid leadership-section leadership-section--convocan">
               <h3>{t.leadership.convocan.title}</h3>
@@ -903,82 +757,17 @@ function App() {
           </div>
         </Section>
         <LeadershipVoicesCircles />
-      </>
+      </Fragment>
     ),
     faq: (section) => (
       <Section key={section.id} id={section.id} title={t.faq.title} tone="light" className="reveal">
-        <div className="faq-shell">
-          <div className="faq-sidebar" role="tablist" aria-label={t.faq.title}>
-            <div className="faq-sidebar__header">
-              <span className="faq-sidebar__label">{t.faq.sidebar.label}</span>
-              <h3>{t.faq.sidebar.title}</h3>
-              <p>{t.faq.sidebar.description}</p>
-            </div>
-            <div className="faq-sidebar__list">
-              {faqs.map((faq) => (
-                <button
-                  key={faq.id}
-                  className={`faq-sidebar__item ${activeFaqId === faq.id ? 'is-active' : ''}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeFaqId === faq.id}
-                  onClick={() => setActiveFaqId(faq.id)}
-                >
-                  <span className="faq-sidebar__title">{faq.question}</span>
-                  <span className="faq-sidebar__meta">{faq.summary}</span>
-                </button>
-              ))}
-            </div>
-            <div className="faq-sidebar__footer">
-              <span>{t.faq.sidebar.footerLabel}</span>
-              <p>{t.faq.sidebar.footerDescription}</p>
-            </div>
-          </div>
-
-          <div className="faq-chat" role="tabpanel">
-            <div className="faq-chat__header">
-              <span className="faq-chat__badge">{t.faq.chat.badge}</span>
-              <div>
-                <h3>{activeFaq?.question}</h3>
-                <p>{t.faq.chat.responseTime}</p>
-              </div>
-            </div>
-
-            <div className="faq-chat__thread">
-              <div className="chat-bubble chat-bubble--user">
-                <p>{activeFaq?.question}</p>
-              </div>
-              <div className="chat-bubble chat-bubble--assistant">
-                <h4>{activeFaq?.answer.heading}</h4>
-                {activeFaq?.answer.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-                <ul>
-                  {activeFaq?.answer.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <div className="faq-chat__actions" aria-label={t.faq.chat.actionsLabel}>
-              {activeFaq?.followUps.map((followUp) => (
-                <button key={followUp} type="button" className="faq-chat__chip">
-                  {followUp}
-                </button>
-              ))}
-            </div>
-
-            <div className="faq-chat__input" aria-label={t.faq.chat.inputPlaceholder}>
-              <span>{t.faq.chat.inputPlaceholder}</span>
-              <Button type="button" variant="dark" disabled>
-                {t.faq.chat.sendButton}
-              </Button>
-            </div>
-            <a className="faq-chat__handoff" href="#contacto">
-              {t.faq.chat.handoff}
-            </a>
-          </div>
+        <div className="questions">
+          {t.season.faq.map(([question, answer]) => (
+            <details key={question}>
+              <summary>{question}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
         </div>
       </Section>
     ),
@@ -1015,7 +804,7 @@ function App() {
             <p className="interactive__note">{t.contact.note}</p>
           </div>
 
-          <QuickRequestForm />
+          {quickRequestForm}
         </div>
       </Section>
     ),
@@ -1194,41 +983,6 @@ function App() {
   const overlayPortal =
     leverOverlay && typeof document !== 'undefined' ? createPortal(leverOverlay, document.body) : null;
 
-  const investmentFormOverlay = isInvestmentFormOpen ? (
-    <div
-      className="investment-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="investment-modal-title"
-      onClick={handleCloseInvestmentForm}
-    >
-      <div className="investment-modal__panel" onClick={(event) => event.stopPropagation()}>
-        <div className="investment-modal__intro">
-          <div className="investment-modal__header">
-            <span className="investment-modal__eyebrow">{t.investment.eyebrow}</span>
-            <button
-              type="button"
-              className="investment-modal__close"
-              aria-label="Cerrar"
-              onClick={handleCloseInvestmentForm}
-            >
-              ×
-            </button>
-          </div>
-          <h3 id="investment-modal-title" tabIndex="-1" ref={investmentModalTitleRef}>
-            {t.contact.form.title}
-          </h3>
-          <p>{t.investment.description}</p>
-          <div className="investment-modal__accent" aria-hidden="true" />
-        </div>
-        <QuickRequestForm className="investment-modal__form" />
-      </div>
-    </div>
-  ) : null;
-
-  const investmentFormPortal =
-    investmentFormOverlay && typeof document !== 'undefined' ? createPortal(investmentFormOverlay, document.body) : null;
-
   const bergenVideoOverlay = isBergenVideoOpen ? (
     <div
       className="bergen-video-overlay"
@@ -1262,7 +1016,7 @@ function App() {
     bergenVideoOverlay && typeof document !== 'undefined' ? createPortal(bergenVideoOverlay, document.body) : null;
 
   return (
-    <div className="page" aria-hidden={isLeverOpen || isInvestmentFormOpen || isBergenVideoOpen}>
+    <div className="page" aria-hidden={isLeverOpen || isBergenVideoOpen}>
       <header className={`navbar ${isScrolled ? 'navbar--scrolled' : ''}`}>
         <Container>
           <nav className="navbar__inner" aria-label={t.nav.aria.nav}>
@@ -1301,12 +1055,11 @@ function App() {
         </Container>
       </header>
 
-      <HeroRotator />
+      <Immersions onChoose={setChoice} />
 
       {sectionOrder.map((section) => sectionRenderers[section.type]?.(section))}
 
       {overlayPortal}
-      {investmentFormPortal}
       {bergenVideoPortal}
 
       <footer className="footer reveal">

@@ -3,32 +3,28 @@
     "links": [
       {
         "id": "programa",
-        "label": "Programa"
+        "label": "Programas"
       },
       {
-        "id": "metodo",
+        "id": "experiencia",
         "label": "Método"
+      },
+      {
+        "id": "bergen",
+        "label": "Bergen"
       },
       {
         "id": "liderazgo",
         "label": "Liderazgo"
       },
       {
-        "id": "investment",
-        "label": "Inversión"
-      },
-      {
         "id": "faq",
-        "label": "FAQ"
-      },
-      {
-        "id": "contacto",
-        "label": "Contacto"
+        "label": "Preguntas"
       }
     ],
     "actions": {
       "playground": "Playground",
-      "cta": "Solicitar información →"
+      "cta": "Contacto"
     },
     "aria": {
       "nav": "Navegación principal",
@@ -620,15 +616,15 @@
   },
   "contact": {
     "title": "Conversemos",
-    "description": "Si estás evaluando tu participación o la de tu institución, podemos conversar directamente para explorar encaje y próximos pasos.",
+    "description": "Consulta la disponibilidad de marzo o solicita una propuesta para tu delegación. Para el programa industrial, indica el sector, el tamaño del grupo y las fechas que prefieren.",
     "buttons": {
       "whatsapp": "WhatsApp",
       "calendly": "Agendar conversación",
       "email": "Escríbenos"
     },
-    "note": "*Disponible arriba: asistente inteligente para responder preguntas frecuentes sobre el programa.*",
+    "note": "info@annia.no",
     "form": {
-      "title": "Solicitud rápida",
+      "title": "Solicitar información",
       "fields": {
         "name": "Nombre",
         "email": "Correo",
@@ -636,10 +632,10 @@
         "interest": "Tipo de interés"
       },
       "options": [
-        "Participación individual",
-        "Inscripción de equipo",
-        "Alianza institucional",
-        "Prensa u otro"
+        "Executive Cohort · Marzo 2027",
+        "Industry Cohort · Abril 2027",
+        "Industry Cohort · Fecha personalizada",
+        "Otra consulta"
       ],
       "submit": "Enviar",
       "note": "Al enviar, recibirás un correo de confirmación y te contactamos con el resumen ejecutivo y próximos pasos.",
@@ -659,8 +655,8 @@
   },
   "footer": {
     "meta": [
-      "ANNiA + Vida al Centro · Cohorte fundacional 2026",
-      "Systemic Strategy & Leadership for Complex Issues es una iniciativa educativa diseñada para fortalecer capacidades de liderazgo sistémico y estratégico frente a desafíos complejos."
+      "ANNiA + Vida al Centro · Systems Leadership",
+      "Programas de inmersión en Bergen, Noruega · 2027"
     ],
     "copyright": "© 2026 MAIGOM AS. Contenido protegido por derechos de autor.",
     "aria": {
@@ -841,6 +837,75 @@
       "title": "Radii & Sombras",
       "radiiTitle": "Radii",
       "shadowsTitle": "Sombras"
+    }
+  },
+  "season": {
+    "details": "Sector, personas y fechas (opcional)",
+    "title": "Systems Leadership | Inmersiones en Bergen 2027 · ANNiA",
+    "place": "Bergen, Noruega",
+    "intro": "Cinco días de liderazgo sistémico en Noruega. Aprende a tomar decisiones con líderes de otros sectores o reúne a tu clúster para abordar un reto común con contrapartes noruegas.",
+    "explore": "Comparar programas",
+    "history": "Nuestra primera edición",
+    "month": "Noviembre de 2026",
+    "story": "En noviembre reunimos a la primera cohorte en Bergen. A partir de esa experiencia, concentramos las herramientas esenciales en cinco días y diseñamos dos programas para 2027. En marzo, los líderes traen una decisión propia. En abril, las empresas de un sector trabajan sobre un reto compartido.",
+    "heading": "Dos formas de participar",
+    "next": "Próximas ediciones",
+    "custom": "¿Otra fecha para tu clúster?",
+    "proposal": "Diseñemos una agenda a medida",
+    "tailor": "Dinos qué empresas viajan, cuándo y con quién quieren reunirse. Prepararemos una propuesta para tu delegación.",
+    "programs": [
+      {
+        "name": "Executive Cohort",
+        "date": "15–19 de marzo",
+        "meta": "Individual · En inglés",
+        "copy": "Trae una decisión que afecte a varias áreas de tu organización. Examina con otros líderes qué mantiene el problema y dónde puedes intervenir.",
+        "points": [
+          "Mapea actores, incentivos y relaciones de causa y efecto.",
+          "Contrasta tus supuestos con líderes de otros sectores.",
+          "Define una intervención que puedas poner a prueba al volver."
+        ],
+        "action": "Consultar plazas para marzo"
+      },
+      {
+        "name": "Industry Cohort",
+        "date": "5–9 de abril",
+        "meta": "Clústeres y delegaciones",
+        "copy": "Reúne a empresas y líderes de tu sector en torno a una pregunta común. Combinen herramientas de pensamiento sistémico con visitas industriales y conversaciones con contrapartes en Noruega.",
+        "points": [
+          "Identifiquen dependencias a lo largo de la cadena de valor.",
+          "Comparen prácticas con empresas del sector durante las visitas.",
+          "Prioricen oportunidades de colaboración y próximos pasos."
+        ],
+        "action": "Solicitar una propuesta"
+      }
+    ],
+    "faq": [
+      [
+        "¿Qué programa me conviene?",
+        "Si vienes por tu cuenta, elige Executive Cohort. Si coordinas una delegación de empresas del mismo sector, podemos diseñar Industry Cohort contigo."
+      ],
+      [
+        "¿En qué idioma se trabaja?",
+        "La semana de marzo se realiza en inglés. Para el programa industrial, acordamos el idioma al preparar la propuesta con tu organización."
+      ],
+      [
+        "¿Cómo se eligen las visitas industriales?",
+        "Partimos de las prioridades de tu sector. Las empresas anfitrionas y las reuniones se confirman según la disponibilidad de las contrapartes."
+      ],
+      [
+        "¿Podemos elegir otra semana?",
+        "Sí. Además del 5 al 9 de abril, puedes solicitar otras fechas para tu delegación. Indica el periodo que prefieren y el tamaño del grupo."
+      ],
+      [
+        "¿Cómo solicito una propuesta para mi clúster?",
+        "Elige Industry Cohort en el formulario. Indica tu sector, el tamaño del grupo y las fechas que prefieren. Prepararemos una propuesta en función de las visitas y reuniones que les interesen."
+      ]
+    ],
+    "fee": {
+      "label": "Inversión individual",
+      "unit": "por participante",
+      "link": "Ver inversión individual",
+      "amount": "USD 3.500"
     }
   }
 }

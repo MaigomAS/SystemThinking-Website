@@ -1,27 +1,7 @@
 [
   {
-    "id": "metodo",
-    "type": "method"
-  },
-  {
     "id": "experiencia",
     "type": "interactive"
-  },
-  {
-    "id": "programa",
-    "type": "program"
-  },
-  {
-    "id": "resultados",
-    "type": "outcomes"
-  },
-  {
-    "id": "investment",
-    "type": "investment"
-  },
-  {
-    "id": "formato",
-    "type": "format"
   },
   {
     "id": "bergen",
