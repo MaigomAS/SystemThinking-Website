@@ -86,3 +86,4 @@ p {
 a {
   color: #cad8ff;
 }
+.legal-shell[hidden] { display: none; }

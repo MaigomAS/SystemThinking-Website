@@ -1,0 +1,27 @@
+.review { padding-top: 0; }
+.review-bar, .review-nav { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.review-bar { max-width:940px; margin:auto; padding:18px 0; }
+.review .registro-page-card { overflow:hidden; padding:0; }
+.review-hero, .review-content { padding:clamp(16px,4vw,42px); }
+.review-hero {
+  background:linear-gradient(90deg,#080f22f5,#080f2299),url('../src/assets/bergen-hero.png') center 45% / cover;
+}
+.review-hero h1 { font-size:clamp(18px,6.45vw,56px); letter-spacing:-.055em; line-height:1.2; margin:18px 0 6px; }
+.review-hero p:not(.edition) { font-size:clamp(16px,2.1vw,22px); font-weight:600; }
+.review-hero div { margin-top:22px; color:#cef5ff; font-weight:600; font-size:.92rem; }
+.review-content { padding-top:20px; }
+.review-note { color:#bed0ee; font-size:.85rem; }
+.review ol { list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:26px 0; }
+.review li { border-top:2px solid #475275; padding-top:8px; font-size:.88rem; color:#c8d0e5; }
+.review li[aria-current] { border-color:currentColor; color:var(--color-brand-1); font-weight:700; }
+.review-nav,.review-done { margin-top:24px; }
+.review-nav button:last-child { margin-left:auto; }
+.review select option { background:#101932; color:white; }
+.review .registro-grid > div { min-width:0; }
+.review input, .review select { min-width:0; max-width:100%; }
+@media(max-width:600px) {
+  .review .registro-grid {grid-template-columns:1fr;}
+  .review li {font-size:.74rem;}
+  .review .registro-button {padding:10px 12px; width:auto;}
+}
+.review-bar .brandmark { order: 0; }
