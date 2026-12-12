@@ -22,12 +22,19 @@ const mergeWithFallback = (base, override) => {
 export function LanguageProvider({ children }) {
   const [language, setLanguage] = useState(() => {
     if (typeof window === 'undefined') return 'es';
+    const requested = new URLSearchParams(window.location.search).get('lang');
+    if (requested === 'en' || requested === 'es') return requested;
     return window.localStorage.getItem('language') ?? 'es';
   });
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
     document.documentElement.lang = language;
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('lang')) {
+      url.searchParams.set('lang', language);
+      window.history.replaceState(window.history.state, '', url);
+    }
     window.localStorage.setItem('language', language);
   }, [language]);
 

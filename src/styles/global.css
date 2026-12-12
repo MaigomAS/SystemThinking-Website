@@ -1756,6 +1756,7 @@ img {
 }
 
 .bergen-experiences {
+  grid-template-columns: minmax(0, 1fr);
   margin-top: 48px;
   display: grid;
   gap: 24px;
@@ -4744,4 +4745,75 @@ img {
     left: calc(50% + var(--circle-size) * 0.24);
     top: calc(var(--top-offset) + var(--circle-size) * 0.83);
   }
+}
+
+/* Bergen immersion programs */
+.fjord {
+  padding: clamp(76px, 9vw, 145px) 0;
+  background: linear-gradient(0deg, #0a0f1f, transparent 35%),
+    linear-gradient(90deg, #080f22f5, #0a1229b8 42%, #13193b12 90%),
+    url('../assets/bergen-hero.png') center 54% / cover;
+}
+.edition {
+  color: var(--color-brand-1);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.fjord h1 {
+  font-size: clamp(2.45rem, 6.6vw, 6rem);
+  line-height: 1.06;
+  letter-spacing: -.055em;
+  margin: 18px 0 22px;
+}
+.fjord-copy { max-width: 540px; font-size: clamp(1.03rem, 1.45vw, 1.23rem); margin-bottom: 32px; }
+.immersion {
+  scroll-margin-top: 72px;
+  background: radial-gradient(ellipse at 82% 40%, #252355, transparent 48%), #0a0f1f;
+  padding: 44px 0 80px;
+}
+.immersion h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.045em; line-height: 1.15; margin-top: 12px; }
+.immersion-grid, .story { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; margin-top: 34px; }
+.immersion article {
+  --accent: #7ae7ff;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-xl);
+  border: 1px solid #ffffff25;
+  padding: clamp(22px, 3vw, 42px);
+  background: linear-gradient(140deg,#ffffff0e,#ffffff03);
+}
+.immersion article + article { --accent: #c2b7ff; }
+.immersion article .edition { color: var(--accent); display: flex; align-items: center; gap: 15px; }
+.immersion article span { border-right: 1px solid; padding-right: 15px; }
+.immersion article h3 { font-size: clamp(1.65rem, 3vw, 2.35rem); letter-spacing: -.04em; margin-top: 20px; }
+.immersion-date { color: var(--accent); font-weight: 700; font-size: 1.2rem; margin-bottom: 20px; }
+.immersion ul { margin: 22px 0 30px; padding-left: 20px; color: var(--color-text-secondary); }
+.immersion li { margin-bottom: 10px; padding-left: 4px; }
+.immersion li::marker { color: var(--accent); }
+.immersion article a { margin-top: auto; align-self: flex-start; }
+.tailor { display: flex; align-items: center; gap: 24px; padding: 30px 0; border-bottom: 1px solid #ffffff30; justify-content: space-between; }
+.tailor p { max-width: 610px; color: var(--color-text-secondary); margin-top: 6px; }
+.tailor a { color: var(--color-brand-1); font-weight: 700; }
+.tailor a:hover { text-decoration: underline; }
+.story { margin-top: 64px; align-items: center; }
+.story > p { font-size: 1.12rem; }
+.questions details { padding: 20px 0; border-bottom: 1px solid #8793ab66; }
+.questions summary { cursor: pointer; font-size: 1.15rem; font-weight: 700; }
+.questions p { margin-top: 12px; max-width: 740px; }
+@media (max-width: 760px) {
+  .immersion-grid, .story { grid-template-columns: 1fr; }
+  .tailor { flex-direction: column; align-items: flex-start; }
+  .fjord { background-position: 65% center; box-shadow: inset 0 0 0 100vmax #080f2277; }
+  .navbar__inner, .navbar__actions { gap: 8px; }
+  .navbar__actions .ui-button { padding: 8px 10px; }
+  .immersion article a { white-space: normal; }
+}
+@media (max-width: 900px) {
+  .page:has(.fjord) .navbar__inner { justify-content: space-between; }
+  .page:has(.fjord) .navbar__actions { width: auto; flex-direction: row; flex-wrap: nowrap; align-items: center; }
+  .navbar__actions .ui-button { width: auto; }
+  .page:has(.fjord) .nav-links { justify-content: space-between; font-size: clamp(10px, 3.3vw, 13px); gap: 4px; }
+  .immersion { scroll-margin-top: 110px; }
 }

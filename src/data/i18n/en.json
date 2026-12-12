@@ -3,32 +3,28 @@
     "links": [
       {
         "id": "programa",
-        "label": "Program"
+        "label": "Programs"
       },
       {
-        "id": "metodo",
+        "id": "experiencia",
         "label": "Method"
+      },
+      {
+        "id": "bergen",
+        "label": "Bergen"
       },
       {
         "id": "liderazgo",
         "label": "Leadership"
       },
       {
-        "id": "investment",
-        "label": "Investment"
-      },
-      {
         "id": "faq",
         "label": "FAQ"
-      },
-      {
-        "id": "contacto",
-        "label": "Contact"
       }
     ],
     "actions": {
       "playground": "Playground",
-      "cta": "Request information →"
+      "cta": "Contact"
     },
     "aria": {
       "nav": "Primary navigation",
@@ -620,15 +616,15 @@
   },
   "contact": {
     "title": "Let's Connect",
-    "description": "If you're evaluating your participation or that of your institution, we can speak directly to explore fit and next steps.",
+    "description": "Choose a program to ask about fees and availability. For a cluster, tell us your sector, group size and preferred dates.",
     "buttons": {
       "whatsapp": "WhatsApp",
       "calendly": "Schedule a conversation",
       "email": "Email us"
     },
-    "note": "*Also available above: an intelligent assistant to answer program FAQs.*",
+    "note": "info@annia.no",
     "form": {
-      "title": "Quick Request",
+      "title": "Request information",
       "fields": {
         "name": "Name",
         "email": "Email",
@@ -636,10 +632,10 @@
         "interest": "Type of interest"
       },
       "options": [
-        "Individual participation",
-        "Team enrollment",
-        "Institutional partnership",
-        "Press or other"
+        "Executive Cohort · March 2027",
+        "Industry Cohort · April 2027",
+        "Industry Cohort · Custom dates",
+        "Other inquiry"
       ],
       "submit": "Send",
       "note": "By submitting, you'll receive a confirmation email and we will share the overview and next steps.",
@@ -659,8 +655,8 @@
   },
   "footer": {
     "meta": [
-      "ANNiA + Vida al Centro · Foundational cohort 2026",
-      "Systemic Strategy & Leadership for Complex Issues is an educational initiative designed to strengthen systemic and strategic leadership capacities for complex challenges."
+      "ANNiA + Vida al Centro · System Thinking",
+      "Immersion programs in Bergen, Norway · 2027"
     ],
     "copyright": "© 2026 MAIGOM AS. Copyright-protected content.",
     "aria": {
@@ -675,7 +671,7 @@
     "previewAlt": "Preview of {{name}}",
     "previewLabel": "Preview",
     "videoLabel": "Play video",
-      "eyebrow": "Convening Organizations",
+    "eyebrow": "Convening Organizations",
     "distinctionLabel": "What distinguishes {{name}}",
     "whyLabel": "Why they convene",
     "founderMessageLabel": "Institutional opening message",
@@ -842,5 +838,68 @@
       "radiiTitle": "Radii",
       "shadowsTitle": "Shadows"
     }
+  },
+  "season": {
+    "details": "Sector, group size and dates (optional)",
+    "title": "System Thinking | Bergen Immersions 2027 · ANNiA",
+    "place": "Bergen, Norway",
+    "intro": "Five days of systems thinking in Norway. Work through a decision with leaders from other sectors, or bring your cluster to explore a shared challenge with Norwegian peers.",
+    "explore": "Compare programs",
+    "history": "Our first cohort",
+    "month": "November 2026",
+    "story": "Our first cohort met in Bergen in November. Drawing on that experience, we condensed the core tools into five days and designed two programs for 2027. In March, each leader brings a decision to work on. In April, companies in one industry tackle a challenge together.",
+    "heading": "Two ways to take part",
+    "next": "Upcoming programs",
+    "custom": "Need different dates for your cluster?",
+    "proposal": "Plan a tailored visit",
+    "tailor": "Tell us who is travelling, when and whom you would like to meet. We’ll develop a proposal for your delegation.",
+    "programs": [
+      {
+        "name": "Executive Cohort",
+        "date": "15–19 March",
+        "meta": "Individual · In English",
+        "copy": "Bring a decision that affects several parts of your organization. Explore with fellow leaders what keeps the problem in place and where you can intervene.",
+        "points": [
+          "Map stakeholders, incentives and cause-and-effect relationships.",
+          "Test your assumptions with leaders from other sectors.",
+          "Design an intervention to try when you return."
+        ],
+        "action": "Ask about March availability"
+      },
+      {
+        "name": "Industry Cohort",
+        "date": "5–9 April",
+        "meta": "Clusters and delegations",
+        "copy": "Bring companies and leaders from your industry together around a shared question. Combine systems thinking tools with site visits and conversations with Norwegian counterparts.",
+        "points": [
+          "Identify dependencies across the value chain.",
+          "Compare practices with industry peers during site visits.",
+          "Prioritize opportunities for collaboration and agree on next steps."
+        ],
+        "action": "Ask about the April program"
+      }
+    ],
+    "faq": [
+      [
+        "Which program should I choose?",
+        "Choose Executive Cohort if you are joining individually. If you lead a delegation of companies in one industry, we can design an Industry Cohort with you."
+      ],
+      [
+        "What is the working language?",
+        "The March program runs in English. We agree on the working language for Industry Cohort with your organization when preparing the proposal."
+      ],
+      [
+        "How are industry visits selected?",
+        "We start with your sector’s priorities. Host companies and meetings are confirmed subject to the availability of Norwegian counterparts."
+      ],
+      [
+        "Can we choose another week?",
+        "Yes. In addition to 5–9 April, we can explore other dates for your delegation. Share your preferred dates and group size."
+      ],
+      [
+        "How much does it cost?",
+        "Request the individual fee for March or a tailored quote for your delegation. Check what your offer covers with the team before booking travel."
+      ]
+    ]
   }
 }
