@@ -3,7 +3,7 @@ import Button from './ui/Button.jsx';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 
 export default function Immersions({ onChoose }) {
-  const { t: { season: s } } = useLanguage();
+  const { language, t: { season: s } } = useLanguage();
   const executive = s.programs[0];
   return (
     <>
@@ -53,7 +53,7 @@ export default function Immersions({ onChoose }) {
               <strong>{s.fee.amount}</strong>
               <p>{s.fee.unit}</p>
             </div>
-            <Button as="a" href="#contacto" onClick={() => onChoose(0)}>{executive.action} →</Button>
+            <Button as="a" href={`https://registro.annia.no/registro?lang=${language}`}>{executive.action} →</Button>
           </section>
         </Container>
       </section>
