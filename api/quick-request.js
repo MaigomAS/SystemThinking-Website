@@ -129,6 +129,7 @@ export default async function handler(req, res) {
     await transporter.sendMail({
       from: `ANNiA <${mailFrom}>`,
       to: mailTo,
+      cc: 'systemthinking@annia.no',
       replyTo: payload.email,
       subject: m.newRequestSubject(payload.nombre),
       text: `Nombre: ${payload.nombre}\nCorreo: ${payload.email}\nRol/Organización: ${payload.rol_organizacion}\nInterés: ${payload.interes}`,
