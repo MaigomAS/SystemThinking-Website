@@ -21,10 +21,17 @@ const mergeWithFallback = (base, override) => {
 
 export function LanguageProvider({ children }) {
   const [language, setLanguage] = useState(() => {
-    if (typeof window === 'undefined') return 'es';
+    if (typeof window === 'undefined') return 'en';
     const requested = new URLSearchParams(window.location.search).get('lang');
     if (requested === 'en' || requested === 'es') return requested;
-    return window.localStorage.getItem('language') ?? 'es';
+    try {
+      const saved = window.localStorage.getItem('language');
+      if (saved === 'es' || saved === 'en') return saved;
+    } catch {
+      // Storage may be disabled by browser privacy settings.
+    }
+    const preferred = navigator.languages?.[0] || navigator.language || 'en';
+    return /^es(-|$)/i.test(preferred) ? 'es' : 'en';
   });
 
   useEffect(() => {
@@ -35,13 +42,19 @@ export function LanguageProvider({ children }) {
       url.searchParams.set('lang', language);
       window.history.replaceState(window.history.state, '', url);
     }
-    window.localStorage.setItem('language', language);
   }, [language]);
 
   const value = useMemo(
     () => ({
       language,
-      setLanguage,
+      setLanguage(next) {
+        setLanguage(next);
+        try {
+          window.localStorage.setItem('language', next);
+        } catch {
+          // The switch still works for this visit.
+        }
+      },
       t: mergeWithFallback(translations.es, translations[language] ?? {}),
     }),
     [language],
