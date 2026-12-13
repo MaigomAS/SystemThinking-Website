@@ -16,6 +16,8 @@ test('localized inquiry receipts and separate team notices', async t => {
       assert.equal(sent.length,2);
       const [internal, receipt] = sent;
       assert.equal(internal.to,process.env.MAIL_TO);
+      assert.equal(internal.cc, 'systemthinking@annia.no');
+      assert.equal(receipt.cc, undefined);
       assert.ok(!internal.html.includes('<img>'));
       assert.equal(receipt.to,body.email);
       for (const part of [receipt.text,receipt.html]) {
