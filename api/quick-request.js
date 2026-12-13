@@ -1,4 +1,5 @@
-import { inquiryReceipt, escapeHtml } from '../server/inquiry.js';
+import { inquiryReceipt } from '../server/inquiry.js';
+import { teamNotice } from "../server/teamNotice.js";
 import nodemailer from 'nodemailer';
 
 const requiredFields = ['nombre', 'email', 'rol_organizacion', 'interes'];
@@ -46,13 +47,6 @@ const parseBody = async (req) => {
 const buildMissingFields = (payload) =>
   requiredFields.filter((field) => typeof payload?.[field] !== 'string' || payload[field].trim() === '');
 
-const buildHtmlDetails = (payload) => `
-  <h2>Nueva solicitud rápida</h2>
-  <p><strong>Nombre:</strong> ${escapeHtml(payload.nombre)}</p>
-  <p><strong>Correo:</strong> ${escapeHtml(payload.email)}</p>
-  <p><strong>Rol / Organización:</strong> ${escapeHtml(payload.rol_organizacion)}</p>
-  <p><strong>Interés:</strong> ${escapeHtml(payload.interes)}</p>
-`;
 
 const parseBoolean = (value) => String(value).toLowerCase() === 'true';
 
@@ -63,14 +57,12 @@ const messages = {
     missingFields: 'Faltan campos obligatorios.',
     mailConfig: 'Configuración de correo incompleta.',
     sendError: 'No se pudo enviar el correo.',
-    newRequestSubject: (name) => `Nueva solicitud rápida: ${name}`,
   },
   en: {
     methodNotAllowed: 'Method not allowed.',
     missingFields: 'Required fields are missing.',
     mailConfig: 'Mail configuration is incomplete.',
     sendError: "We couldn't send the email.",
-    newRequestSubject: (name) => `New quick request: ${name}`,
   },
 };
 
@@ -131,9 +123,7 @@ export default async function handler(req, res) {
       to: mailTo,
       cc: 'systemthinking@annia.no',
       replyTo: payload.email,
-      subject: m.newRequestSubject(payload.nombre),
-      text: `Nombre: ${payload.nombre}\nCorreo: ${payload.email}\nRol/Organización: ${payload.rol_organizacion}\nInterés: ${payload.interes}`,
-      html: buildHtmlDetails(payload),
+      ...teamNotice(language, payload),
     });
 
     try {
