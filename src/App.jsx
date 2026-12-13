@@ -258,6 +258,7 @@ function App() {
     const formData = new FormData(form);
     const payload = Object.fromEntries(formData.entries());
 
+    payload.program = ['executive', 'industry', 'custom', 'other'][choice];
     payload.interes = [t.contact.form.options[choice], payload.details?.trim()].filter(Boolean).join(' · ');
     delete payload.details;
     try {
@@ -382,7 +383,7 @@ function App() {
         {t.contact.form.submit}
       </Button>
 
-      <p className="interactive__note">{t.contact.form.note}</p>
+      {quickRequestStatus !== 'success' && <p className="interactive__note">{t.contact.form.note}</p>}
 
       {quickRequestMessage ? (
         <p className="interactive__note" role="status" aria-live="polite">

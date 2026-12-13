@@ -1,3 +1,4 @@
+import { inquiryReceipt, escapeHtml } from '../server/inquiry.js';
 import nodemailer from 'nodemailer';
 
 const requiredFields = ['nombre', 'email', 'rol_organizacion', 'interes'];
@@ -43,14 +44,14 @@ const parseBody = async (req) => {
 };
 
 const buildMissingFields = (payload) =>
-  requiredFields.filter((field) => !payload[field] || String(payload[field]).trim() === '');
+  requiredFields.filter((field) => typeof payload?.[field] !== 'string' || payload[field].trim() === '');
 
 const buildHtmlDetails = (payload) => `
   <h2>Nueva solicitud rápida</h2>
-  <p><strong>Nombre:</strong> ${payload.nombre}</p>
-  <p><strong>Correo:</strong> ${payload.email}</p>
-  <p><strong>Rol / Organización:</strong> ${payload.rol_organizacion}</p>
-  <p><strong>Interés:</strong> ${payload.interes}</p>
+  <p><strong>Nombre:</strong> ${escapeHtml(payload.nombre)}</p>
+  <p><strong>Correo:</strong> ${escapeHtml(payload.email)}</p>
+  <p><strong>Rol / Organización:</strong> ${escapeHtml(payload.rol_organizacion)}</p>
+  <p><strong>Interés:</strong> ${escapeHtml(payload.interes)}</p>
 `;
 
 const parseBoolean = (value) => String(value).toLowerCase() === 'true';
@@ -63,11 +64,6 @@ const messages = {
     mailConfig: 'Configuración de correo incompleta.',
     sendError: 'No se pudo enviar el correo.',
     newRequestSubject: (name) => `Nueva solicitud rápida: ${name}`,
-    confirmationSubject: 'Recibimos tu solicitud en ANNiA',
-    confirmationText:
-      '¡Gracias por tu interés! Recibimos tu solicitud y el equipo de ANNiA te contactará pronto con el overview y próximos pasos.',
-    confirmationHtml:
-      '<p>¡Gracias por tu interés!</p><p>Recibimos tu solicitud y el equipo de ANNiA te contactará pronto con el overview y próximos pasos.</p>',
   },
   en: {
     methodNotAllowed: 'Method not allowed.',
@@ -75,11 +71,6 @@ const messages = {
     mailConfig: 'Mail configuration is incomplete.',
     sendError: "We couldn't send the email.",
     newRequestSubject: (name) => `New quick request: ${name}`,
-    confirmationSubject: 'We received your ANNiA request',
-    confirmationText:
-      "Thank you for your interest! We received your request and the ANNiA team will contact you soon with the overview and next steps.",
-    confirmationHtml:
-      '<p>Thank you for your interest!</p><p>We received your request and the ANNiA team will contact you soon with the overview and next steps.</p>',
   },
 };
 
@@ -105,7 +96,7 @@ export default async function handler(req, res) {
   const m = messages[language];
   const missingFields = buildMissingFields(payload);
 
-  if (missingFields.length > 0) {
+  if (missingFields.length > 0 || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(payload.email)) {
     res.status(400).json({ error: m.missingFields, missingFields });
     return;
   }
@@ -148,9 +139,7 @@ export default async function handler(req, res) {
       await transporter.sendMail({
         from: `ANNiA <${mailFrom}>`,
         to: payload.email,
-        subject: m.confirmationSubject,
-        text: m.confirmationText,
-        html: m.confirmationHtml,
+        ...inquiryReceipt(language, payload),
       });
     } catch (confirmationError) {
       console.error('Quick request confirmation email error:', confirmationError);
