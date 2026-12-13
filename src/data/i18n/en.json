@@ -638,9 +638,9 @@
         "Other inquiry"
       ],
       "submit": "Send",
-      "note": "By submitting, you'll receive a confirmation email and we will share the overview and next steps.",
+      "note": "You’ll receive a confirmation email. Our team will contact you with the programme overview and next steps.",
       "messages": {
-        "success": "Request sent. You'll receive a confirmation email with next steps.",
+        "success": "Thank you for your interest! We’ve received your inquiry. Our team will be in touch soon.",
         "error": "We couldn't send your request. Please try again or email info@annia.no directly."
       }
     },

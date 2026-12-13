@@ -638,9 +638,9 @@
         "Otra consulta"
       ],
       "submit": "Enviar",
-      "note": "Al enviar, recibirás un correo de confirmación y te contactamos con el resumen ejecutivo y próximos pasos.",
+      "note": "Recibirás un correo de confirmación. Nuestro equipo te contactará para compartir el resumen ejecutivo y los próximos pasos.",
       "messages": {
-        "success": "Solicitud enviada. Te llegará un correo de confirmación con los próximos pasos.",
+        "success": "¡Gracias por tu interés! Hemos recibido tu consulta. Nuestro equipo se pondrá en contacto contigo.",
         "error": "No pudimos enviar tu solicitud. Inténtalo nuevamente o escribe directamente a info@annia.no."
       }
     },
