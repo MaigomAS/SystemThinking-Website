@@ -463,38 +463,22 @@
       },
       "brandLabel": "Espacio logo"
     },
-    "partners": {
-      "title": "Partners del evento",
-      "description": "Alianzas institucionales que amplifican aprendizaje, incidencia y capacidad de implementación regional.",
-      "items": [],
-      "fallbackItems": [
-        {
-          "id": "partner1",
-          "name": "ANNiA",
-          "url": "https://annia.no"
-        },
-        {
-          "id": "partner2",
-          "name": "Vida al Centro",
-          "url": "https://www.vidaalcentro.com"
-        },
-        {
-          "id": "partner3",
-          "name": "Visit Bergen",
-          "url": "https://en.visitbergen.com/"
-        }
-      ],
-      "invite": {
-        "enabled": true,
-        "activeUntil": "2026-03-19T23:59:59+01:00",
-        "autoHideWhenPartners": true,
-        "showLogosWhileInvite": false,
-        "title": "Partnerships estratégicos",
-        "description": "Abrimos una ventana limitada para alianzas con equipos y marcas que compartan estándares de excelencia.",
-        "secondaryText": "Si te interesa explorar una colaboración de beneficio mutuo, conversemos.",
-        "ctaLabel": "Proponer colaboración",
-        "ctaHref": "mailto:info@annia.no?subject=Propuesta%20de%20colaboración"
-      }
+    "sessions": {
+      "date": "Bergen · Noviembre de 2026",
+      "title": "Voces de nuestra comunidad",
+      "intro": "En nuestro primer encuentro, ponentes de Europa y América Latina exploraron cómo aplicar el pensamiento sistémico al liderazgo.",
+      "sponsors": "Patrocinadores de la edición de 2026",
+      "prev": "Sesión anterior",
+      "next": "Sesión siguiente",
+      "titles": [
+        "De la «Nave Tierra» al proyecto Wadi Attir. Una vida dedicada al diseño sistémico y a la acción",
+        "Cuando los hechos son inciertos y los valores están en disputa",
+        "Cómo navegar el gran giro de la humanidad",
+        "Imaginar más allá del horizonte",
+        "Del mapa al territorio",
+        "Del control al compromiso",
+        "Caminar con el tiempo. Un cierre desde la sabiduría maya"
+      ]
     }
   },
   "faq": {
