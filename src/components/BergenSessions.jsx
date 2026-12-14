@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react';
+import redGlobal from '../assets/partners/red-global-mx-noruega.jpg';
 import './BergenSessions.css';
 
 const sessions = [
@@ -55,9 +56,21 @@ export default function BergenSessions({ copy }) {
           <button key={title} aria-label={title} aria-current={i === start} onClick={() => setStart(i)} />
         ))}
       </div>
-      <div className="bergen-sponsors">
-        <h3>{copy.sponsors}</h3>
-        <div><b>RED GLOBAL MX</b><b>SRE</b><b>IMME</b></div>
+      <div className="bergen-supporters">
+        <h3>{copy.supporters}</h3>
+        <div lang="es">
+          <a href="https://redglobalmx.no/">
+            <img src={redGlobal} alt="Red Global MX Noruega" width="180" height="108" loading="lazy" />
+          </a>
+          <a href="https://embamex.sre.gob.mx/noruega/">
+            <b>México</b>
+            Embajada de México en Noruega
+          </a>
+          <a href="https://www.gob.mx/imme">
+            <b>IMME</b>
+            Instituto de Mexicanas y Mexicanos en el Exterior
+          </a>
+        </div>
       </div>
     </section>
   );
