@@ -377,29 +377,20 @@
   },
   "investment": {
     "eyebrow": "Investment",
-    "title": "Investment & Early Access",
+    "title": "Executive Cohort 2027",
     "description": "Clear investment framing for leaders seeking an in-person experience with limited seats and selective admission.",
     "recommendedLabel": "Recommended",
     "tiers": [
       {
-        "title": "Early Access",
-        "price": "USD 2,950",
-        "recommended": true,
-        "details": [
-          "Application fee: Free (during Early Access)",
-          "Valid until May 1"
-        ]
-      },
-      {
-        "title": "Standard",
-        "price": "USD 3,500",
+        "title": "Tuition",
+        "price": "EUR 3,350",
         "recommended": false,
         "details": [
-          "Starting May 2"
+          "15–19 March · Bergen"
         ]
       }
     ],
-    "cta": "Apply for Early Access",
+    "cta": "Apply",
     "microcopy": "The published fee applies exclusively to the Executive Program training process. Lodging and tourism activities are optional and must be booked separately."
   },
   "format": {
@@ -905,7 +896,7 @@
       "label": "Individual program fee",
       "unit": "per participant",
       "link": "View individual fee",
-      "amount": "USD 3,500"
+      "amount": "EUR 3,350"
     }
   }
 }
