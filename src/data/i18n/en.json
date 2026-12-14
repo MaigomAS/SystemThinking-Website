@@ -459,7 +459,7 @@
       },
       "roles": {
         "host": "Creator and host",
-        "partner": "Convening partner"
+        "partner": "Program Partner (Partner de Programa)"
       },
       "brandLabel": "Logo area"
     },
@@ -687,10 +687,10 @@
       "id": "vida",
       "name": "Vida al Centro",
       "tagline": "Science, Governance, and Conscious Leadership.",
-      "description": "An institute focused on connecting with leaders to address the most important socio-ecological challenges of our time through a new generation of systemic governance.",
+      "description": "An institute that connects with leaders to address the most pressing social and ecological challenges of our time through a new generation of systemic governance.",
       "bullets": [
-        "A human narrative that turns strategy into cultural movement.",
-        "Ability to activate communities and impact networks.",
+        "Human-centered storytelling that turns strategy into a cultural movement.",
+        "The ability to mobilize communities and networks for social impact.",
         "Regenerative methodologies."
       ],
       "videos": [
@@ -838,7 +838,7 @@
     "explore": "Compare programs",
     "history": "Our first cohort",
     "month": "November 2026",
-    "story": "Our first cohort met in Bergen in November. Drawing on that experience, we condensed the core tools into five days and designed two programs for 2027. In March, each leader brings a decision to work on. In April, companies in one industry tackle a challenge together.",
+    "story": "We brought our first cohort together in Bergen in November. Drawing on that experience, we distilled the essential tools and designed two programs for spring 2027. In March, each leader brings a decision of their own to work on. In April, companies from the same industry tackle a shared challenge.",
     "heading": "Two ways to take part",
     "next": "Upcoming programs",
     "custom": "Need different dates for your cluster?",
@@ -847,21 +847,21 @@
     "programs": [
       {
         "name": "Executive Cohort",
-        "date": "15–19 March",
+        "date": "15–19 March 2027",
         "meta": "Individual · In English",
-        "copy": "Bring a decision that affects several parts of your organization. Explore with fellow leaders what keeps the problem in place and where you can intervene.",
+        "copy": "Bring a challenge that affects several parts of your organization. Use systems thinking to explore what sustains current outcomes and where you can unlock untapped potential.",
         "points": [
-          "Map stakeholders, incentives and cause-and-effect relationships.",
+          "Map stakeholders, their interests and the feedback loops that shape outcomes.",
           "Test your assumptions with leaders from other sectors.",
-          "Design an intervention to try when you return."
+          "Define a strategy you can implement when you return."
         ],
         "action": "Apply for the March cohort"
       },
       {
         "name": "Industry Cohort",
-        "date": "5–9 April",
+        "date": "5–9 April 2027",
         "meta": "Clusters and delegations",
-        "copy": "Bring companies and leaders from your industry together around a shared question. Combine systems thinking tools with site visits and conversations with Norwegian counterparts.",
+        "copy": "Bring companies and leaders from your industry together around a shared question or challenge. Combine tools for systems thinking and strategy with industrial site visits and conversations with counterparts in Norway.",
         "points": [
           "Identify dependencies across the value chain.",
           "Compare practices with industry peers during site visits.",

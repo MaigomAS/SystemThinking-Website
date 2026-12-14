@@ -24,7 +24,7 @@ export default function Immersions({ onChoose }) {
               <article key={program.name}>
                 <div className="edition"><span>0{i + 1}</span>{program.meta}</div>
                 <h3>{program.name}</h3>
-                <p className="immersion-date">{program.date} 2027</p>
+                <p className="immersion-date">{program.date}</p>
                 <p>{program.copy}</p>
                 <ul>{program.points.map(point => <li key={point}>{point}</li>)}</ul>
                 {i === 0 ? (
@@ -47,7 +47,7 @@ export default function Immersions({ onChoose }) {
             <div>
               <p className="edition">{s.fee.label}</p>
               <h3 id="fee-title">{executive.name}</h3>
-              <p>{executive.date} 2027 · {s.place}</p>
+              <p>{executive.date} · {s.place}</p>
             </div>
             <div>
               <strong>{s.fee.amount}</strong>

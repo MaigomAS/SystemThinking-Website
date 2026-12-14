@@ -702,7 +702,7 @@ function App() {
                       {org.previewImage ? <img src={org.previewImage} alt="" loading="lazy" /> : <span>{org.name.slice(0, 3).toUpperCase()}</span>}
                     </div>
                     <div className="convocan-classic__content">
-                      <span className="convocan-classic__role">{t.leadership.convocan.roles.partner}</span>
+                      <span className="convocan-classic__role convocan-classic__role--partner">{t.leadership.convocan.roles.partner}</span>
                       <h4>{org.name}</h4>
                       <span className="convocan-classic__tagline">{org.tagline}</span>
                       <p>{org.description}</p>
