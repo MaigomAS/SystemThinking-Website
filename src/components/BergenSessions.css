@@ -133,3 +133,4 @@
   .bergen-cards { grid-template-columns: 1fr; }
   .bergen article:nth-child(2) { display: none; }
 }
+.bergen-detail { padding: 0 1.4rem; font-size: .96rem; line-height: 1.45; color: #465971; }

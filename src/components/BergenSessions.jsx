@@ -7,6 +7,7 @@ const sessions = [
   [5, 'Roger Strand', 'University of Bergen'],
   [2, 'Ugo Bardi', 'Club of Rome'],
   [2, 'Bugge Holm Hansen', 'Copenhagen Institute for Futures Studies'],
+  [2, 'Hans Egil Offerdal'],
   [10, 'Carlos Mendieta Z. · Marisol Fernández Alonso · Elisa Estrada Treviño', 'Panel'],
   [12, 'Roger Strand', 'University of Bergen'],
   [13, 'Imish Kuj'],
@@ -47,6 +48,7 @@ export default function BergenSessions({ copy }) {
               <h3>{speaker}</h3>
               {affiliation && <strong>{affiliation}</strong>}
               <p>{copy.titles[i]}</p>
+              <div className="bergen-detail">{copy.details[i]}</div>
             </article>
           );
         })}
