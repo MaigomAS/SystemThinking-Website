@@ -1,0 +1,136 @@
+.bergen {
+  margin: auto;
+  background: #f4f9fd;
+  scroll-margin-top: 90px;
+  padding: 3rem max(4%, (100% - 1200px) / 2);
+  color: #122342;
+}
+.bergen small {
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  font-weight: 750;
+  color: #007872;
+}
+.bergen header, .bergen header div {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.bergen h2, .bergen-supporters h3, .bergen article p {
+  margin: .6rem 0;
+  font: 500 clamp(2rem, 4vw, 3.6rem)/1.12 Georgia, serif;
+  letter-spacing: -.03em;
+}
+.bergen button {
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: inherit;
+  width: 46px;
+  height: 46px;
+  cursor: pointer;
+  padding: 0;
+  font-size: 1.55rem;
+}
+.bergen header button:hover { background: #d4efee; }
+.bergen-cards {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.bergen article {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 22px #12234210;
+  padding-bottom: 1rem;
+}
+.bergen-photo {
+  height: 170px;
+  background: linear-gradient(#12234222,#12234277), url('../assets/bergen-hero.png') left center / 200% auto;
+  position: relative;
+  margin-bottom: 2.3rem;
+}
+.bergen article:nth-child(2) .bergen-photo { background-position: center; }
+.bergen article:nth-child(3) .bergen-photo { background-position: right; }
+.bergen time {
+  position: absolute;
+  left: 1.4rem;
+  bottom: -1.5rem;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: #122342;
+  border: 3px solid white;
+  border-radius: 50%;
+  width: 82px;
+  height: 82px;
+  color: white;
+  font: 32px/1 Georgia, serif;
+}
+.bergen time small { font: bold 12px/1.5 sans-serif; color: #9deade; }
+.bergen article h3, .bergen strong, .bergen article p { padding: 0 1.4rem; }
+.bergen article h3 { margin: 0; font-size: 1.3rem; line-height: 1.25; }
+.bergen strong { display: block; color: #007872; margin-top: .3rem; }
+.bergen article p { font-size: 1.35rem; line-height: 1.25; }
+.bergen-dots { display: flex; justify-content: center; margin: .6rem 0; }
+.bergen-dots button { border: none; width: 32px; }
+.bergen-dots button::after {
+  content: '';
+  display: block;
+  margin: auto;
+  width: 11px;
+  height: 11px;
+  background: #bddde1;
+  border-radius: 50%;
+}
+.bergen-dots button:is(:hover,[aria-current=true])::after { background: #007872; }
+.bergen-supporters {
+  background: linear-gradient(115deg,#d9edf9,#e8f4fa);
+  text-align: center;
+  padding: 2rem 1rem;
+  border-radius: 18px;
+}
+.bergen-supporters h3 { font-size: clamp(1.6rem,3vw,2.4rem); }
+.bergen-supporters div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  background: white;
+  border-radius: 12px;
+  margin-top: 1.5rem;
+  padding: 1rem 0;
+}
+.bergen-supporters a {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-height: 108px;
+  padding: 0 1rem;
+  color: #37434c;
+  font-size: .9rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-wrap: balance;
+}
+.bergen-supporters a:hover { background: #f6f9fc; }
+.bergen-supporters a + a { border-left: 1px solid #dae3ea; }
+.bergen-supporters b { font: bold 2.3rem/1.3 Georgia, serif; }
+.bergen-supporters a:nth-child(2) b { color: #731832; }
+.bergen-supporters img { width: min(180px,100%); height: auto; }
+@media (max-width: 720px) {
+  .bergen-supporters div { grid-template-columns: 1fr; }
+  .bergen-supporters a + a { border: 0; border-top: 1px solid #dae3ea; }
+}
+@media (max-width: 950px) {
+  .bergen-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .bergen article:nth-child(3) { display: none; }
+}
+@media (max-width: 650px) {
+  .bergen-cards { grid-template-columns: 1fr; }
+  .bergen article:nth-child(2) { display: none; }
+}
+.bergen-detail { padding: 0 1.4rem; font-size: .96rem; line-height: 1.45; color: #465971; }

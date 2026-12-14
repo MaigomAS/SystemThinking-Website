@@ -463,38 +463,33 @@
       },
       "brandLabel": "Espacio logo"
     },
-    "partners": {
-      "title": "Partners del evento",
-      "description": "Alianzas institucionales que amplifican aprendizaje, incidencia y capacidad de implementación regional.",
-      "items": [],
-      "fallbackItems": [
-        {
-          "id": "partner1",
-          "name": "ANNiA",
-          "url": "https://annia.no"
-        },
-        {
-          "id": "partner2",
-          "name": "Vida al Centro",
-          "url": "https://www.vidaalcentro.com"
-        },
-        {
-          "id": "partner3",
-          "name": "Visit Bergen",
-          "url": "https://en.visitbergen.com/"
-        }
+    "sessions": {
+      "date": "Bergen · Noviembre de 2026",
+      "title": "Voces de nuestra comunidad",
+      "intro": "En nuestro primer encuentro, ponentes de Europa y América Latina exploraron cómo aplicar el pensamiento sistémico al liderazgo.",
+      "supporters": "Algunos de nuestros impulsores en 2026",
+      "prev": "Sesión anterior",
+      "next": "Sesión siguiente",
+      "titles": [
+        "De la «Nave Tierra» al proyecto Wadi Attir. Una vida dedicada al diseño sistémico y a la acción",
+        "Cuando los hechos son inciertos y los valores están en disputa",
+        "Cómo navegar el gran giro de la humanidad",
+        "Imaginar más allá del horizonte",
+        "¿Es posible ser verdaderamente humano en el siglo XXI?",
+        "Del mapa al territorio. Los retos reales de implementar proyectos sistémicos",
+        "Del control al compromiso. La práctica de la gobernanza en contextos complejos",
+        "Caminar con el tiempo. Cada final es un nuevo comienzo"
       ],
-      "invite": {
-        "enabled": true,
-        "activeUntil": "2026-03-19T23:59:59+01:00",
-        "autoHideWhenPartners": true,
-        "showLogosWhileInvite": false,
-        "title": "Partnerships estratégicos",
-        "description": "Abrimos una ventana limitada para alianzas con equipos y marcas que compartan estándares de excelencia.",
-        "secondaryText": "Si te interesa explorar una colaboración de beneficio mutuo, conversemos.",
-        "ctaLabel": "Proponer colaboración",
-        "ctaHref": "mailto:info@annia.no?subject=Propuesta%20de%20colaboración"
-      }
+      "details": [
+        "",
+        "Complejidad, ciencia posnormal y el camino hacia la gobernanza en contextos complejos.",
+        "Una conversación sobre el efecto Séneca y el fin del crecimiento demográfico.",
+        "Una conversación sobre la imaginación y los futuros que elegimos construir.",
+        "Sesión presencial en español, sin transmisión.",
+        "Perspectivas de la empresa, la filantropía y el gobierno local sobre el potencial de la gobernanza sistémica.",
+        "Principios y prácticas para instituciones que actúan en condiciones de profunda incertidumbre.",
+        "Sabiduría maya sobre el liderazgo consciente y la transformación en tiempos de incertidumbre."
+      ]
     }
   },
   "faq": {
