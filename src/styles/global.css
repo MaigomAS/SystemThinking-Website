@@ -2989,6 +2989,9 @@ img {
   text-transform: uppercase;
   font-weight: 700;
 }
+.convocan-classic__role--partner {
+  text-transform: none;
+}
 
 .convocan-classic__tagline {
   color: #5b667d;

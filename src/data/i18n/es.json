@@ -459,7 +459,7 @@
       },
       "roles": {
         "host": "Creador y host",
-        "partner": "Partner convocante"
+        "partner": "Program Partner (Partner de Programa)"
       },
       "brandLabel": "Espacio logo"
     },
@@ -686,10 +686,10 @@
     {
       "id": "vida",
       "name": "Vida al Centro",
-      "tagline": "Ciencia, Gobernanza y Liderazgo consciente.",
-      "description": "Instituto enfocado a conectar con líderes para atender los retos socioecológicos más importantes de nuestro tiempo a partir de una nueva generación de gobernanza sistémica.",
+      "tagline": "Ciencia, gobernanza y liderazgo consciente.",
+      "description": "Instituto enfocado en conectar con líderes para abordar los retos socioecológicos más importantes de nuestro tiempo mediante una nueva generación de gobernanza sistémica.",
       "bullets": [
-        "Narrativa humana que convierte la estrategia en movimiento cultural.",
+        "Narrativa humana que convierte la estrategia en un movimiento cultural.",
         "Capacidad de activar comunidades y redes de impacto.",
         "Metodologías regenerativas."
       ],
@@ -838,7 +838,7 @@
     "explore": "Comparar programas",
     "history": "Nuestra primera edición",
     "month": "Noviembre de 2026",
-    "story": "En noviembre reunimos a la primera cohorte en Bergen. A partir de esa experiencia, concentramos las herramientas esenciales en cinco días y diseñamos dos programas para 2027. En marzo, los líderes traen una decisión propia. En abril, las empresas de un sector trabajan sobre un reto compartido.",
+    "story": "En noviembre reunimos a la primera cohorte en Bergen. A partir de esa experiencia, concentramos las herramientas esenciales y diseñamos dos programas para la primavera de 2027. En marzo, los líderes traen una decisión propia. En abril, las empresas de un sector trabajan sobre un reto compartido.",
     "heading": "Dos formas de participar",
     "next": "Próximas ediciones",
     "custom": "¿Otra fecha para tu clúster?",
@@ -847,21 +847,21 @@
     "programs": [
       {
         "name": "Executive Cohort",
-        "date": "15–19 de marzo",
+        "date": "15–19 de marzo de 2027",
         "meta": "Individual · En inglés",
-        "copy": "Trae una decisión que afecte a varias áreas de tu organización. Examina con otros líderes qué mantiene el problema y dónde puedes intervenir.",
+        "copy": "Trae un reto que afecte a varias áreas de tu organización. Examina desde un enfoque sistémico qué mantiene los resultados actuales y dónde puedes detonar el potencial.",
         "points": [
-          "Mapea actores, incentivos y relaciones de causa y efecto.",
+          "Mapea actores, intereses y estructuras de retroalimentación.",
           "Contrasta tus supuestos con líderes de otros sectores.",
-          "Define una intervención que puedas poner a prueba al volver."
+          "Define una estrategia que puedas implementar al volver."
         ],
         "action": "Postular a la edición de marzo"
       },
       {
         "name": "Industry Cohort",
-        "date": "5–9 de abril",
+        "date": "5–9 de abril de 2027",
         "meta": "Clústeres y delegaciones",
-        "copy": "Reúne a empresas y líderes de tu sector en torno a una pregunta común. Combinen herramientas de pensamiento sistémico con visitas industriales y conversaciones con contrapartes en Noruega.",
+        "copy": "Reúne a empresas y líderes de tu sector en torno a una pregunta o un desafío común. Combinen herramientas de pensamiento sistémico y estrategia con visitas industriales y conversaciones con contrapartes en Noruega.",
         "points": [
           "Identifiquen dependencias a lo largo de la cadena de valor.",
           "Comparen prácticas con empresas del sector durante las visitas.",
