@@ -119,7 +119,7 @@ function App() {
   const isLeverOpen = activeLeverIndex !== null;
   const tabKeys = useMemo(() => Object.keys(interactiveTabs), [interactiveTabs]);
   const intersectionKeys = useMemo(() => Object.keys(intersectionInsights ?? {}), [intersectionInsights]);
-  const isPlayground = typeof window !== 'undefined' && window.location.pathname === '/playground';
+  const isPlayground = import.meta.env.DEV && typeof window !== 'undefined' && window.location.pathname === '/playground';
   const isECall = typeof window !== 'undefined' && /(^|\/)e-call\/?$/.test(window.location.pathname);
   const returnFocusRef = useRef(null);
   const lastTriggerRef = useRef(null);
